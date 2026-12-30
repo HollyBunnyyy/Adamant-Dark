@@ -45,9 +45,14 @@ public class InputManager : ScriptableObject, InputMap.IInputActions
     {
         get { return CurrentMouse.rightButton.isPressed; }
     }
-#endregion
+    #endregion
 
-#region Keyboard Input Parsing
+    #region Keyboard Input Parsing
+    public Vector3 MovementAxis
+    {
+        get { return _inputMap.Input.Move.ReadValue<Vector3>().normalized; }
+    }
+
     public bool Interact
     {
         get { return _inputMap.Input.Interact.WasPressedThisFrame(); }
