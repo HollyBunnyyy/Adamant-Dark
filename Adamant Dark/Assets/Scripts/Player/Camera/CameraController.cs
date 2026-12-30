@@ -12,7 +12,7 @@ public class CameraController : MonoBehaviour
     private float _mouseSensitivity = 2.0f;
 
     private Vector3 _inputRotationDelta;
-    public Vector3 _targetRotationDelta;
+    private Vector3 _targetRotationDelta;
 
     protected void Start()
     {
