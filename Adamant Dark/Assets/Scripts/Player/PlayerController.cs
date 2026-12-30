@@ -78,12 +78,16 @@ public class PlayerController : Pawn
         get { return _groundInfo; }
     }
 
+    // This offsets the raycast upwards into the collider of the player by the specified amount.
+    // If we don't have padding and the player is exactly 0 units away from the "ground", the raycast will shoot through the ground and return no collider. Padding prevents this.
+    private float _raycastPadding = 0.2f;
+
     /// <summary>
     /// Returns whether the Pawn is actively on the ground or not.
     /// </summary>
     public bool IsGrounded
     {
-        get { return _groundInfo.collider && (_groundInfo.distance <= Height) && Gravity > 0.0f; }
+        get { return _groundInfo.collider && (_groundInfo.distance <= (Height + _raycastPadding)) && Gravity > 0.0f; }
     }
 
     public bool UseGravity = true;
@@ -108,12 +112,14 @@ public class PlayerController : Pawn
     protected virtual void Update()
     {
         // Raycasting in Update is generally more expensive than in FixedUpdate, but we want to check if the player is grounded every frame for better responsiveness.
-        Physics.Raycast(transform.position, Vector3.down, out _groundInfo, 100.0f);
+        Physics.Raycast(transform.position + (Vector3.up * _raycastPadding), Vector3.down, out _groundInfo, 100.0f);
 
         if (IsGrounded is true)
         { 
             transform.position = GroundInfo.point + Vector3.up * Height;
         }
+
+        Debug.DrawRay(transform.position + (Vector3.up * _raycastPadding), Vector3.down * _groundInfo.distance, Color.red);
     }
 
     protected virtual void FixedUpdate()

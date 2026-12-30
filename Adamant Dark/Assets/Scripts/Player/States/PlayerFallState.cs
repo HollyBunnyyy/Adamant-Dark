@@ -20,7 +20,7 @@ namespace PlayerStates
 
         public override void OnStateUpdate()
         {
-            if (_playerController.IsGrounded && _playerController.GroundInfo.distance <= (_playerController.Height + 0.05f))
+            if (_playerController.IsGrounded)
             {
                 _playerStateMachine.SetState(new PlayerStates.PlayerWalkState(_playerStateMachine, _playerController));
             }
