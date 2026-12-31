@@ -166,7 +166,7 @@ MonoBehaviour:
   _gravity: 24
   _maxFallSpeed: 40
   _movementSpeed: 6
-  _movementFriction: 24
+  _movementFriction: 32
   _jumpForce: 1
   UseGravity: 1
 --- !u!1 &5187446804396244124
