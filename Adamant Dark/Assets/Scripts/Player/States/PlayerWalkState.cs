@@ -14,6 +14,7 @@ namespace PlayerStates
         public override void OnStateEnter()
         {
             _playerController.SnapToGround = true;
+            _playerController.UseGravity = false;
         }
 
         public override void OnStateUpdate()
