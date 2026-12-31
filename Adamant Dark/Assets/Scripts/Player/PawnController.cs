@@ -98,17 +98,18 @@ public class PawnController : Pawn
         }
 
         _isGrounded = _groundInfo.collider && (_groundInfo.distance <= _targetHeight) && Gravity > 0.0f;
-
-        if (IsGrounded)
-        {
-            //Set the position of the transform "height" amount from the ground.
-            Teleport(GroundInfo.point);
-        }
-
     }
 
     protected virtual void FixedUpdate()
     {
+        if (IsGrounded)
+        {
+            //Set the position of the transform "height" amount from the ground.
+            Teleport(GroundInfo.point);
+
+            return;
+        }
+
         if (!IsGrounded && UseGravity)
         {
             Rigidbody.AddForce(Vector3.down * Gravity, ForceMode.Acceleration);

@@ -5443,7 +5443,7 @@ MonoBehaviour:
   _inputManager: {fileID: 11400000, guid: 60b179ab1ebec11438abaf5d6052d0cf, type: 2}
   _mouseSensitivity: 1
   _strafeTiltDegrees: 3
-  _strafeTiltInterpolation: 3
+  _strafeTiltInterpolation: 2.5
 --- !u!114 &1424103202
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5635,7 +5635,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 519954569}
+  m_Mesh: {fileID: 983585729}
 --- !u!33 &1783842981
 MeshFilter:
   m_ObjectHideFlags: 10
