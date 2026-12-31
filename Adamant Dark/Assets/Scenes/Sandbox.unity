@@ -5264,8 +5264,8 @@ MonoBehaviour:
   _camera: {fileID: 1424103198}
   _inputManager: {fileID: 11400000, guid: 60b179ab1ebec11438abaf5d6052d0cf, type: 2}
   _mouseSensitivity: 1
-  _strafeTiltDegrees: 2
-  _strafeTiltInterpolation: 2
+  _strafeTiltDegrees: 3
+  _strafeTiltInterpolation: 3
 --- !u!114 &1424103202
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5398,6 +5398,10 @@ PrefabInstance:
       propertyPath: _camera
       value: 
       objectReference: {fileID: 1424103198}
+    - target: {fileID: 4695175016832897342, guid: 756b501854ea272458431410f6c96a38, type: 3}
+      propertyPath: _jumpForce
+      value: 1.5
+      objectReference: {fileID: 0}
     - target: {fileID: 4695175016832897342, guid: 756b501854ea272458431410f6c96a38, type: 3}
       propertyPath: _stepHeight
       value: 0.42
