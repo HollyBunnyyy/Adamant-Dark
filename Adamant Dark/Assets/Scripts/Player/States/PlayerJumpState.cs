@@ -13,7 +13,7 @@ namespace PlayerStates
 
         public override void OnStateEnter()
         {
-            _playerController.UseGravity = false;
+            _playerController.SnapToGround = false;
 
             //Jumping is an impulse force - we only need to apply it once instead of every fixed update frame.
             _playerController.Jump();
